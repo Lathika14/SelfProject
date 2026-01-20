@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Manager - Auth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container fade-in">
+        <!-- Login Form -->
+        <div id="loginSection">
+            <h1>Welcome Back</h1>
+            <p class="subtitle">Please enter your details to sign in.</p>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your name" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required
+                        autocomplete="current-password">
+                </div>
+
+                <div style="text-align: right; margin-bottom: 1rem;">
+                    <a href="#" id="showForgot"
+                        style="font-size: 0.85rem; color: var(--primary-color); text-decoration: none; font-weight: 500;">Forgot
+                        Password?</a>
+                </div>
+
+                <button type="submit">Sign In</button>
+            </form>
+
+            <div class="auth-toggle">
+                Don't have an account? <a href="#" id="showSignup">Sign up</a>
+            </div>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signupSection" class="hidden">
+            <h1>Create Account</h1>
+            <p class="subtitle">Start managing your finances today.</p>
+
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="newUsername">Username</label>
+                    <input type="text" id="newUsername" placeholder="Choose a username" required autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">Password</label>
+                    <input type="password" id="newPassword" placeholder="Choose a password" required
+                        autocomplete="new-password">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required
+                        autocomplete="new-password">
+                </div>
+
+                <button type="submit">Sign Up</button>
+            </form>
+
+            <div class="auth-toggle">
+                Already have an account? <a href="#" id="showLogin">Sign in</a>
+            </div>
+        </div>
+
+        <!-- Forgot Password Section -->
+        <div id="forgotSection" class="hidden">
+            <h1>Reset Password</h1>
+            <p class="subtitle">Enter your username and new password.</p>
+
+            <form id="forgotForm">
+                <div class="form-group">
+                    <label for="resetUsername">Username</label>
+                    <input type="text" id="resetUsername" placeholder="Enter your username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="resetNewPassword">New Password</label>
+                    <input type="password" id="resetNewPassword" placeholder="Enter new password" required>
+                </div>
+
+                <button type="submit">Reset Password</button>
+            </form>
+
+            <div class="auth-toggle">
+                Remembered it? <a href="#" id="backToLogin">Sign in</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <span class="modal-icon">🎉</span>
+            <h2 id="modalTitle">Success!</h2>
+            <p id="modalMessage">Operation completed successfully.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

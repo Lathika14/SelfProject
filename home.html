@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Expense Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Dashboard Container -->
+    <div class="container dashboard-container fade-in">
+
+        <!-- Header with Filters -->
+        <div class="dashboard-header">
+            <div>
+                <h1 id="welcomeMessage">Hello!</h1>
+                <p style="color: var(--text-light);">Financial Overview</p>
+            </div>
+
+            <div class="header-actions">
+                <div class="filters">
+                    <select id="filterMonth"></select>
+                    <select id="filterYear"></select>
+                </div>
+                <div class="menu-container" style="position: relative;">
+                    <button id="menuBtn" class="secondary-btn"
+                        style="width: auto; padding: 0.6rem 1.2rem; margin-top:0; display: flex; align-items: center; gap: 0.5rem;">
+                        <span>☰</span> Menu
+                    </button>
+                    <div id="dropdownMenu" class="dropdown-menu hidden">
+                        <div class="dropdown-item" id="menuIncomeHistory">Income History</div>
+                        <div class="dropdown-item" id="menuExpenseHistory">Expense History</div>
+                        <div class="dropdown-item" id="menuSavingsHistory">Savings History</div>
+
+                        <div class="dropdown-item danger" id="menuLogout">Logout</div>
+                    </div>
+                </div>
+                <button id="expenseTrendBtn" class="secondary-btn"
+                    style="width: auto; padding: 0.6rem 1rem; margin-top:0; margin-left: 0.5rem; display: none;"
+                    title="Compare Expenses">
+                    <span>📊</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <!-- Income Group -->
+            <div class="card income">
+                <h3>Income</h3>
+                <div class="stat-row">
+                    <span>Monthly:</span>
+                    <strong id="monthlyIncomeDisplay">₹0</strong>
+                </div>
+                <div class="stat-row">
+                    <span>Total:</span>
+                    <strong id="totalIncomeDisplay">₹0</strong>
+                </div>
+            </div>
+
+            <!-- Savings Group -->
+            <div class="card savings">
+                <h3>Savings</h3>
+                <div class="stat-row">
+                    <span>Monthly:</span>
+                    <strong id="monthlySavingsDisplay">₹0</strong>
+                </div>
+                <div class="stat-row">
+                    <span>Total:</span>
+                    <strong id="totalSavingsDisplay">₹0</strong>
+                </div>
+            </div>
+
+            <!-- Expense Group -->
+            <div class="card expense">
+                <h3>Expenses</h3>
+                <div class="stat-row">
+                    <span>Monthly:</span>
+                    <strong id="monthlyExpenseDisplay">₹0</strong>
+                </div>
+                <div class="stat-row">
+                    <span>Total:</span>
+                    <strong id="totalExpenseDisplay">₹0</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Left Column: Add Income -->
+            <div>
+                <div class="section-box" style="height: 100%;">
+                    <h2 id="incomeFormTitle">Add Income</h2>
+                    <form id="incomeForm">
+                        <input type="hidden" id="incomeEditIndex" value="-1">
+                        <div class="form-group">
+                            <label for="incomeSource">Source</label>
+                            <input type="text" id="incomeSource" placeholder="e.g. Salary, Freelance" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="incomeAmount">Amount (₹)</label>
+                            <input type="number" id="incomeAmount" placeholder="e.g. 50000" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="incomeDate">Date</label>
+                            <input type="date" id="incomeDate" required>
+                        </div>
+                        <button type="submit" id="incomeSubmitBtn">Add Income</button>
+                        <button type="button" id="incomeCancelEditBtn" class="secondary-btn hidden">Cancel</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Add Expense -->
+            <div>
+                <div class="section-box" style="height: 100%;">
+                    <h2 id="expenseFormTitle">Add Expense</h2>
+                    <form id="expenseForm">
+                        <input type="hidden" id="expenseEditIndex" value="-1">
+                        <div class="form-group">
+                            <label for="expenseName">Description</label>
+                            <input type="text" id="expenseName" placeholder="e.g. Groceries" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expenseAmount">Amount (₹)</label>
+                            <input type="number" id="expenseAmount" placeholder="e.g. 2000" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expenseDate">Date</label>
+                            <input type="date" id="expenseDate" required>
+                        </div>
+                        <button type="submit" id="expenseSubmitBtn">Add Expense</button>
+                        <button type="button" id="expenseCancelEditBtn" class="secondary-btn hidden">Cancel</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modals -->
+    <div class="modal-overlay" id="historyModal">
+        <div class="modal history-modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2 id="historyModalTitle" style="margin-bottom: 0.2rem;">History</h2>
+                    <p id="historyModalTotal" style="color: var(--text-light); font-weight: 600; font-size: 1.1rem;">
+                        Total: ₹0</p>
+                </div>
+                <button class="close-modal-btn" id="closeHistoryModal">×</button>
+            </div>
+            <!-- Headers for list -->
+            <div class="history-list-header">
+                <span>Date</span>
+                <span>Description</span>
+                <span>Amount</span>
+            </div>
+            <div class="history-list-body" id="historyListBody">
+                <!-- Content goes here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Modal -->
+    <div class="modal-overlay" id="comparisonModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Expense Comparison</h2>
+                <button class="close-modal-btn"
+                    onclick="document.getElementById('comparisonModal').classList.remove('active')">×</button>
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <div class="stat-row">
+                    <span id="compCurrentMonthName">This Month</span>
+                    <strong id="compCurrentAmount">₹0</strong>
+                </div>
+                <div class="stat-row">
+                    <span id="compPrevMonthName">Last Month</span>
+                    <strong id="compPrevAmount">₹0</strong>
+                </div>
+                <div style="border-top: 1px solid rgba(0,0,0,0.1); margin: 1rem 0;"></div>
+                <div class="stat-row">
+                    <span>Difference</span>
+                    <strong id="compDiffAmount">₹0</strong>
+                </div>
+            </div>
+            <div id="compMessage" style="padding: 1rem; border-radius: 8px; font-weight: 500; font-size: 0.95rem;">
+                <!-- Message goes here -->
+            </div>
+            <button onclick="document.getElementById('comparisonModal').classList.remove('active')"
+                style="margin-top: 1.5rem;">Close</button>
+        </div>
+    </div>
+
+    <!-- Alert Modal for Budget -->
+    <div class="modal-overlay" id="alertModal">
+        <div class="modal">
+            <span class="modal-icon" style="color: var(--warning-color);">⚠️</span>
+            <h2>Budget Alert!</h2>
+            <p id="alertMessage">Your expenses have exceeded your income for this month!</p>
+            <button onclick="document.getElementById('alertModal').classList.remove('active')"
+                style="margin-top: 1.5rem;">Okay</button>
+        </div>
+    </div>
+
+
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
